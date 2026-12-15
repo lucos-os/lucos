@@ -14,7 +14,7 @@ CMD COMMAND LINE (with ^ at the end of each line):
 --------------------------------------------------------------------------------
 
 "C:\Program Files\qemu\qemu-system-x86_64.exe" ^
--machine q35 -m 2G -cpu max,+pcid,+invpcid ^
+-machine q35 -m 2G -cpu max ^
 -drive if=pflash,format=raw,readonly=on,file=C:\ovmf\code.fd ^
 -drive if=pflash,format=raw,file=C:\ovmf\my_vars.fd ^
 -device qemu-xhci,id=x ^
