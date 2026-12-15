@@ -1,0 +1,25 @@
+====================================================================
+LUCOS - QEMU COMMAND FOR COMMAND PROMPT (WINDOWS / CMD)
+====================================================================
+Step 1: Download the image (.img.gz) from the Releases tab of this
+        repository and extract the .img file to the C:\ root directory.
+Step 2: Create the ovmf\ folder in the C:\ root directory.
+Step 3: Place the QEMU/UEFI firmware files (code.fd and my_vars.fd)
+        and the license file (LICENSE.ovmf.txt) inside C:\ovmf\.
+Step 4: Open Command Prompt (cmd.exe) as Administrator and paste
+        the command line below (adjust the .img filename if needed).
+
+--------------------------------------------------------------------------------
+CMD COMMAND LINE (with ^ at the end of each line):
+--------------------------------------------------------------------------------
+
+"C:\Program Files\qemu\qemu-system-x86_64.exe" ^
+-machine q35 -m 2G -cpu max,+pcid,+invpcid ^
+-drive if=pflash,format=raw,readonly=on,file=C:\ovmf\code.fd ^
+-drive if=pflash,format=raw,file=C:\ovmf\my_vars.fd ^
+-device qemu-xhci,id=x ^
+-drive file=C:\LucOS_X272.img,format=raw,if=none,id=d0 ^
+-device usb-storage,bus=x.0,drive=d0 ^
+-netdev user,id=net0 ^
+-device virtio-net-pci,netdev=net0,mac=52:54:00:12:34:56
+====================================================================
