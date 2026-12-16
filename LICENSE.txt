@@ -1,0 +1,31 @@
+LucOS - Terms of Use
+
+Copyright (c) 2026 the LucOS author. All rights reserved.
+
+1. Permission. You may use LucOS free of charge, for any purpose, on
+   computers you own or control.
+
+2. Restrictions. Unless you have the author's written permission, you may
+   not redistribute, sell, sublicense or publish LucOS or parts of it, and
+   you may not reverse engineer, decompile or disassemble it, except where
+   the law expressly allows this despite this restriction. The source code is
+   not provided and is not covered by these terms.
+
+3. No warranty. LucOS is provided "as is" with ABSOLUTELY NO WARRANTY, to
+   the extent permitted by applicable law, either express or implied,
+   including but not limited to merchantability, fitness for a particular
+   purpose and non-infringement. LucOS can overwrite or destroy data on
+   your disks. You use it entirely at your own risk and should keep backups.
+
+4. Limitation of liability. To the extent permitted by applicable law, the
+   author shall not be liable for any damages, including loss of data,
+   arising from the use of, or inability to use, LucOS.
+
+5. Third-party components. Some parts of LucOS are covered by other licenses
+   whose notices must be kept with LucOS:
+   - Wi-Fi driver tables and register definitions derived from the Linux
+     rtw88 driver: Copyright(c) 2018-2019 Realtek Corporation, BSD-3-Clause.
+     See C:\drivers\rtw88.txt
+   - Wi-Fi firmware (rtw8821c.bin), unmodified, Copyright (c) 2010 Realtek
+     Semiconductor Corporation. See C:\drivers\rtlwifi.txt
+   These components remain under their own licenses, not under these terms.
