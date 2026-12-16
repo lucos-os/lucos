@@ -1,6 +1,6 @@
 # LucOS
 
-An operating system developed primarily in **C** (~99.9%, with a single Assembly syscall entry file `.s`), featuring UEFI boot (`BOOTX64.EFI` / `sysload.efi`), a case-insensitive MS-DOS-style shell (`case does not matter`), a file manager (`Files`), a text editor (`Text Edit`), a TUI/text-based web browser (`NET Browser`), networking support (TCP/IP, DHCP, mDNS, SSH-2, and SFTP), and a graphical user interface (`gui`).
+An operating system developed primarily in **C** (~99.9%, with a single Assembly syscall entry file `.s`), featuring UEFI boot (`BOOTX64.EFI` / `sysload.efi`), a case-insensitive MS-DOS-style shell (`case does not matter`), a file manager (`Files`), a text editor (`Text Edit`), a web browser (`NET Browser`) with both GUI window rendering (currently text-mode rendering, capable of reaching sites such as Google over TLS) and a TUI/text mode in the shell, networking support (TCP/IP, DHCP, mDNS, TLS 1.2 / cryptography, SSH-2, and SFTP), and a graphical user interface (`gui`).
 
 > **Disclaimer / Warranty Notice:**
 >
@@ -30,15 +30,16 @@ An operating system developed primarily in **C** (~99.9%, with a single Assembly
 
 ## Drivers, Networking & Peripherals
 
-- **Networking:** Supports interfaces including `virtnet`, `rtl8111`, and `rtl8821ce` Wi-Fi (`rtl8821c.drv`), configurable via `net show`, `net dhcp`, `net interface <name>`, `net ip`, `net mask`, `net gateway`, `net dns`, `net wifi`, and `ping`.
-- **Remote Access:** Integrated **SSH-2** and **SFTP** client and server support (`ssh`, `sftp`, `ssh-keygen`, `ssh-keyshow`, `ssh-keycopy`, `net sshd ...`), following `help` usage.
+- **Networking & Security:** Supports interfaces including `virtnet`, `rtl8111`, and `rtl8821ce` Wi-Fi (`rtl8821c.drv`), with a network stack featuring **TLS 1.2** and cryptography support, configurable via `net show`, `net dhcp`, `net interface <name>`, `net ip`, `net mask`, `net gateway`, `net dns`, `net wifi`, and `ping`.
+- **Browser (`NET Browser`):** Available as a GUI desktop application (rendering content as text without full HTML/CSS layout yet, while capable of connecting over TLS to sites such as Google) as well as a shell/TUI workflow.
+- **Remote Access:** Integrated CLI/text-mode **SSH-2** and **SFTP** client and server support (`ssh`, `sftp`, `ssh-keygen`, `ssh-keyshow`, `ssh-keycopy`, `net sshd ...`), following `help` usage.
 - **Video & Audio:** Video operates in *fallback framebuffer* mode while dedicated GPU drivers are under development; **no audio driver** is currently implemented.
 
 ---
 
 ## Core Shell Commands (`help`)
 
-Running `help` in the Shell lists available commands and TUI tools:
+Running `help` in the Shell lists available commands and TUI/GUI tools:
 
 - **Files & Directories:** `dir [/w | /h]`, `cd <path> | cd.. | cd\`, `copy <source> <destination>`, `move <source> <destination>`, `rename <old> <newname>` (`ren`), `del <file>`, `deltree [/y] <folder>`, `mkdir <name> | md <name>`, `rmdir <name> | rd | rmd`, `type <file>`, `label <X:> [name]`, `format <X:> <fat32|ntfs> [label]`, `files [path]`, `emptytrash`.
 - **Networking & Remote Access:** `detect [load]`, `net show`, `net dhcp`, `net interface <name>`, `net ip <a.b.c.d>`, `net mask <a.b.c.d>`, `net gateway <a.b.c.d>`, `net dns <a.b.c.d>`, `net wifi`, `ping <a.b.c.d>`, `net mdns ...`, `net open <url>`, `net gui [url] | browser`, `net tui ...`, `ssh ...`, `sftp ...`, `net sshd ...`.
